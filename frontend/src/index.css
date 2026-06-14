@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-brand: #0f2b5c;      /* Professional Deep Navy Blue */
+  --primary-brand-hover: #071735;
+  --secondary-brand: #475569;    /* Cool slate gray */
+  --accent-brand: #0284c7;       /* Calm Sky Blue */
+  
+  --bg-app-light: #f8fafc;
+  --bg-card-light: #ffffff;
+  --text-primary-light: #0f172a;
+  --text-secondary-light: #475569;
+  --border-light: #e2e8f0;
+
+  --bg-app-dark: #0f172a;
+  --bg-card-dark: #1e293b;
+  --text-primary-dark: #f8fafc;
+  --text-secondary-dark: #94a3b8;
+  --border-dark: #334155;
+  
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.2s;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  background-color: var(--bg-app-light);
+  color: var(--text-primary-light);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Base Dark Mode Override */
+.dark-mode {
+  background-color: var(--bg-app-dark);
+  color: var(--text-primary-dark);
+}
+
+.dark-mode body {
+  background-color: var(--bg-app-dark);
+  color: var(--text-primary-dark);
+}
+
+/* Custom layout wrappers */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-layout {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 56px); /* Minus Navbar height */
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-card-light);
+  border-right: 1px solid var(--border-light);
+  transition: all var(--transition-speed) ease-in-out;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dark-mode .sidebar {
+  background-color: var(--bg-card-dark);
+  border-right: 1px solid var(--border-dark);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  color: var(--text-secondary-light);
+  text-decoration: none;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: all var(--transition-speed);
+}
+
+.dark-mode .sidebar-link {
+  color: var(--text-secondary-dark);
+}
+
+.sidebar-link:hover {
+  background-color: rgba(15, 43, 92, 0.05);
+  color: var(--primary-brand);
+}
+
+.dark-mode .sidebar-link:hover {
+  background-color: rgba(2, 132, 199, 0.1);
+  color: var(--text-primary-dark);
+}
+
+.sidebar-link.active {
+  background-color: rgba(15, 43, 92, 0.08);
+  color: var(--primary-brand);
+  border-left-color: var(--primary-brand);
+}
+
+.dark-mode .sidebar-link.active {
+  background-color: rgba(2, 132, 199, 0.15);
+  color: var(--text-primary-dark);
+  border-left-color: var(--accent-brand);
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--bg-app-light);
+  overflow-y: auto;
+}
+
+.dark-mode .dashboard-content {
+  background-color: var(--bg-app-dark);
+}
+
+/* Card Improvements */
+.custom-card {
+  background-color: var(--bg-card-light);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.dark-mode .custom-card {
+  background-color: var(--bg-card-dark);
+  border: 1px solid var(--border-dark);
+}
+
+.custom-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Skeleton Loading Effect */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+  border-radius: 4px;
+}
+
+.dark-mode .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes loading-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Alert/Toast Panel */
+.toast-container-custom {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  pointer-events: none;
+}
+
+.toast-custom {
+  pointer-events: auto;
+  min-width: 250px;
+  padding: 1rem;
+  margin-top: 10px;
+  border-radius: 4px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.3s ease-out;
+  background-color: var(--bg-card-light);
+  border-left: 5px solid var(--primary-brand);
+}
+
+.dark-mode .toast-custom {
+  background-color: var(--bg-card-dark);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Custom Form controls for classic look */
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-brand);
+  box-shadow: 0 0 0 0.2rem rgba(15, 43, 92, 0.25);
+}
+
+.dark-mode .form-control, .dark-mode .form-select {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark-mode .form-control:focus, .dark-mode .form-select:focus {
+  border-color: var(--accent-brand);
+  box-shadow: 0 0 0 0.2rem rgba(2, 132, 199, 0.25);
+}
+
+/* Navigation Overrides */
+.navbar-custom {
+  background-color: var(--primary-brand) !important;
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* Buttons */
+.btn-brand-primary {
+  background-color: var(--primary-brand);
+  color: #ffffff;
+  border: none;
+  font-weight: 500;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.btn-brand-primary:hover {
+  background-color: var(--primary-brand-hover);
+  color: #ffffff;
+}
+
+/* Custom Chart Styling */
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  height: 200px;
+  gap: 15px;
+  padding-top: 20px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.dark-mode .chart-container {
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  background-color: var(--primary-brand);
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  position: relative;
+  transition: height 0.5s ease-out;
+}
+
+.dark-mode .chart-bar {
+  background-color: var(--accent-brand);
+}
+
+.chart-bar-label {
+  font-size: 0.75rem;
+  margin-top: 8px;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive sidebars collapse */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .dark-mode .sidebar {
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .dashboard-content {
+    padding: 1rem;
+  }
+}
